@@ -148,4 +148,11 @@ MIT, see [LICENSE](LICENSE). 3x-ui and Xray are separate projects under their ow
 
 <img src=".github/egg/winter.svg" width="426" alt="">
 
+<!-- ❄
+  24 Dec, 18:20
+  inbound on 443, from the roof
+  The handshake looks exactly like an ordinary chimney. Passed through.
+  Left behind: no log, a little soot.
+-->
+
 <!-- teyla:reviewed 2026-11-13 -->
