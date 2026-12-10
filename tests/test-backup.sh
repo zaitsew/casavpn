@@ -15,6 +15,16 @@ done
 
 T="$(mktemp -d "${TMPDIR:-/tmp}/casavpn-backup-test.XXXXXXXX")"
 export TMPDIR="$T"   # every script under test makes its temp dirs here, so leaks are visible
+
+# pull-backups.sh alert() fires desktop notifications and an optional ntfy push. Stub the notifiers
+# so a test run never shows a fake outage banner; they log their arguments to notifications.log.
+mkdir -p "$T/bin"
+for n in osascript notify-send; do
+  printf '#!/bin/sh\necho "$*" >> "%s/notifications.log"\nexit 0\n' "$T" > "$T/bin/$n"
+  chmod +x "$T/bin/$n"
+done
+export PATH="$T/bin:$PATH"
+unset CASAVPN_PULL_NTFY_URL
 BG_PID=""
 cleanup() {
   [[ -n "$BG_PID" ]] && kill "$BG_PID" 2>/dev/null
@@ -234,6 +244,7 @@ pull "$R2" "$T/local2" >"$T/pull2.log" 2>&1; rc=$?
 expect "pull: newest remote older than 48h" 2 "$rc"
 check "  ...says ALERT" grep -q ALERT "$T/pull2.log"
 check "  ...no heartbeat for a stale remote" bash -c "[[ ! -e '$T/local2/.last-pull' ]]"
+check "  ...and the alert went to the stub notifier, not a real banner" test -s "$T/notifications.log"
 
 R3="$T/remote-empty"; mkdir -p "$R3"
 pull "$R3" "$T/local3" >"$T/pull3.log" 2>&1; rc=$?
