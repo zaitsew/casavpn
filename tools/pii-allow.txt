@@ -112,6 +112,9 @@ ack-identity 3e08fad636
 # maintainer on 2026-12-02; public history is never rewritten. Merge locally.
 ack-identity 27ba12f51e
 ack-identity f7b118fba8
+# Same for the GitHub merge of pull request #27. Acknowledged by the
+# maintainer on 2026-12-10; public history is never rewritten. Merge locally.
+ack-identity 5ed945d89d
 
 # A commit message (4da25c2) links the Teyla pull request whose hook template it
 # applies. The owner handle is part of that public repository URL.
