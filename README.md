@@ -146,6 +146,10 @@ before you invite anyone.
 
 MIT, see [LICENSE](LICENSE). 3x-ui and Xray are separate projects under their own licenses.
 
+---
+
+## Easter egg
+
 <img src=".github/egg/xmas.svg" width="100%" alt="24 Dec, 18:20
   inbound on 443, from the roof
   The handshake looks exactly like an ordinary chimney. Passed through.
