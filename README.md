@@ -147,7 +147,7 @@ before you invite anyone.
 MIT, see [LICENSE](LICENSE). 3x-ui and Xray are separate projects under their own licenses.
 
 <details>
-<summary>🎄 <b>18:20. Something came in and left no log</b></summary>
+<summary>🎄 <b>Happy Christmas</b></summary>
 
 <img src=".github/egg/xmas.svg" width="100%" alt="24 Dec, 18:20
   inbound on 443, from the roof
